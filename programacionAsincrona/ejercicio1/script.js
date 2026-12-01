@@ -1,15 +1,15 @@
 
 function escribirNumero(desde, ata) {
-    let contador = 0
-    const intervalID = setInterval(myCallback, desde);
-    function myCallback() {
-        contador += 1
-        console.log('contador: ' + contador);
 
-    }
-    setTimeout(() => {
-        clearInterval(intervalID);
-    }, ata)
+    const timeoutID = setInterval(() => {
+        console.log(desde);
+        if (desde == ata) {
+            clearTimeout(timeoutID)
+        } else {
+            desde++
+        }
+    }, 1000);
+
 }
 
-escribirNumero(1000, 9000)
+escribirNumero(1, 9)

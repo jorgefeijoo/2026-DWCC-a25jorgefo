@@ -1,0 +1,160 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #e2e8f0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+div[id="contenedor principal"] {
+    width: 750px;
+    max-width: 100%;
+    background-color: white;
+    border-radius: 18px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+    overflow: hidden;
+
+    display: grid;
+    grid-template-columns: 230px minmax(0, 1fr);
+    grid-template-areas:
+        "titulo titulo"
+        "imagen email"
+        "imagen telefono"
+        "imagen localizacion"
+        "nombre edad"
+        "boton boton";
+
+    gap: 20px;
+}
+
+h2 {
+    grid-area: titulo;
+    background-color: #1e293b;
+    color: white;
+    padding: 25px;
+    text-align: center;
+    font-size: 26px;
+}
+
+#imagen {
+    grid-area: imagen;
+    width: 160px;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 5px solid #e2e8f0;
+    justify-self: center;
+    align-self: center;
+}
+
+#nombre {
+    grid-area: nombre;
+    font-size: 26px;
+    font-weight: bold;
+    text-align: center;
+    color: #1e293b;
+}
+
+#email {
+    grid-area: email;
+}
+
+#phone {
+    grid-area: telefono;
+}
+
+#location {
+    grid-area: localizacion;
+}
+
+#age {
+    grid-area: edad;
+}
+
+#email, #phone, #location, #age {
+    color: #334155;
+    font-size: 16px;
+    padding: 10px 20px;
+    border-left: 2px solid #e2e8f0;
+    margin-right: 25px;
+    overflow-wrap: anywhere;
+}
+
+#email::before {
+    content: "EMAIL";
+}
+
+#phone::before {
+    content: "PHONE";
+}
+
+#location::before {
+    content: "LOCATION";
+}
+
+#age::before {
+    content: "AGE";
+}
+
+#email::before,
+#phone::before,
+#location::before,
+#age::before {
+    display: block;
+    font-size: 12px;
+    font-weight: bold;
+    color: #64748b;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+}
+
+button {
+    grid-area: boton;
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 15px;
+    margin: 10px 25px 25px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    background-color: #1d4ed8;
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+/* Responsive */
+
+@media (max-width: 550px) {
+    div[id="contenedor principal"] {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "titulo"
+            "imagen"
+            "nombre"
+            "email"
+            "telefono"
+            "localizacion"
+            "edad"
+            "boton";
+    }
+
+    #email, #phone, #location, #age {
+        margin: 0 25px;
+    }
+}
