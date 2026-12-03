@@ -6,6 +6,27 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
     <script defer src="script.js"></script>
+    <style>
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            border: 1px solid black;
+            padding: 10px;
+            text-align: left;
+        }
+
+        th {
+            background-color: lightgray;
+        }
+
+        tr:hover {
+            background-color: #f2f2f2;
+        }
+    </style>
 </head>
 
 <body>
@@ -14,7 +35,8 @@
         <br>
         <input type="number" min="1" max="10">
         <br>
-        <button type="submit">Facer peticion</button>
+        <button type="button">Facer peticion</button>
+        <br><br>
     </form>
 </body>
 
