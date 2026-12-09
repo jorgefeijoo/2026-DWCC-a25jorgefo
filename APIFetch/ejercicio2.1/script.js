@@ -2,6 +2,7 @@ const body = document.body
 const boton = document.querySelector("button")
 const table = document.createElement("table")
 
+
 function init(params) {
     let url = 'https://jsonplaceholder.typicode.com/todos?_limit=10)'
 
@@ -46,6 +47,7 @@ function init(params) {
 function crearFilaTarefa(tarefa) {
     console.log(tarefa);
     const tr = document.createElement("tr")
+    tr.dataset.id = tarefa.id
     const tduserId = document.createElement("td")
     const tdId = document.createElement("td")
     const tdTitle = document.createElement("td")
@@ -102,8 +104,55 @@ function añadirElementos(params) {
 
 }
 
+function eliminarElemento(e) {
+    if (e.target.tagName == 'BUTTON') {
+        const id = e.target.closest('tr').dataset.id
+        fetch(`https://jsonplaceholder.typicode.com/todos/${id}`, {
+            method: 'DELETE',
+        })
+            .then(response => response.json())
+        e.target.closest('tr').remove()
+    }
+}
+
+function cambiarEstado(e) {
+    if (e.target.parentElement.tagName == 'TR') {
+        const fila = e.target.closest('tr')
+        const id = fila.dataset.id
+        let status = fila.children[3].textContent == 'true'
+       
+
+        if (status) {
+            status = false
+        }else{
+            status = true
+        }
+     
+        fetch(`https://jsonplaceholder.typicode.com/todos/${id}`, {
+            method: 'PUT',
+            body: JSON.stringify({
+                id: id,
+                completed: status
+            }),
+            headers: {
+                'Content-type': 'application/json; charset=UTF-8',
+            },
+        })
+            .then(response => response.json())
+            .then(data => {
+                fila.children[3].textContent = data.completed
+                fila.classList.toggle('completadas',data.completed)
+            })
+
+    }
+
+}
+
+
 
 init()
+table.addEventListener('click', cambiarEstado)
+table.addEventListener('click', eliminarElemento)
 boton.addEventListener('click', añadirElementos)
 
 
