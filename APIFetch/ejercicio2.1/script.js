@@ -60,6 +60,7 @@ function crearFilaTarefa(tarefa) {
         tr.classList.toggle('completadas')
     }
 
+
     tduserId.textContent = tarefa.userId
     tdId.textContent = tarefa.id
     tdTitle.textContent = tarefa.title
@@ -73,6 +74,8 @@ function crearFilaTarefa(tarefa) {
     tdX.append(botonEliminar)
     tr.append(tdX)
     return tr
+
+
 }
 
 function createPost(post) {
@@ -93,13 +96,17 @@ function createPost(post) {
             console.log(data)
             let tr = crearFilaTarefa(data);
             table.append(tr)
+
         });
 }
 
 
 function añadirElementos(params) {
     const input = document.querySelector('input')
-    createPost({ userId: 1, title: input.value, completed: false })
+    if (input.value != '') {
+        createPost({ userId: 1, title: input.value, completed: false })
+    }
+
     input.value = ''
 
 }
@@ -120,14 +127,14 @@ function cambiarEstado(e) {
         const fila = e.target.closest('tr')
         const id = fila.dataset.id
         let status = fila.children[3].textContent == 'true'
-       
+
 
         if (status) {
             status = false
-        }else{
+        } else {
             status = true
         }
-     
+
         fetch(`https://jsonplaceholder.typicode.com/todos/${id}`, {
             method: 'PUT',
             body: JSON.stringify({
@@ -141,7 +148,7 @@ function cambiarEstado(e) {
             .then(response => response.json())
             .then(data => {
                 fila.children[3].textContent = data.completed
-                fila.classList.toggle('completadas',data.completed)
+                fila.classList.toggle('completadas', data.completed)
             })
 
     }
