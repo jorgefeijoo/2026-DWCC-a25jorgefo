@@ -1,9 +1,20 @@
 {
-    "tarefas":[
-        {
-            "id":"1",
-            "descripcion":"crear una app",
-            "completada" : "true"
-        }
-    ]
+  "tarefas": [
+    {
+      "id": "1",
+      "title": "crear una app",
+      "completada": "true"
+    },
+    {
+      "title": "ansel",
+      "completada": false,
+      "id": "5NJzlcF4GLs"
+    },
+    {
+      "title": "hacer los deberes",
+      "completada": false,
+      "id": "EQraR2y6rtg"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }
